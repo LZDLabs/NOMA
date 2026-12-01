@@ -32,27 +32,24 @@ Use Python 3.10+.
 
 1. Create a virtual environment.
 2. Install backend/requirements.txt with pip.
-3. Set environment variables in your shell:
+3. Set these environment variables in your shell:
    - HF_TOKEN: your Hugging Face access token with inference permissions
    - NOMA_MODEL: Qwen/Qwen3-Coder-Next:parasail
-   - ALLOWED_ORIGINS: http://localhost:8000
+   - ALLOWED_ORIGINS: the exact origin serving the website, for example http://localhost:5500
 4. Start the API with: uvicorn backend.main:app --host 127.0.0.1 --port 8000
 5. Check http://127.0.0.1:8000/health
 
+To preview the static site locally, run a static server from the repository root on another port, for example port 5500. Set assets/config.js to point at http://127.0.0.1:8000.
+
 ## Configure the frontend
 
-Create a local or deployment-specific file named assets/config.js with:
+Edit assets/config.js and set the URL of your deployed backend:
 
     window.NOMA_CONFIG = {
       API_BASE_URL: "https://YOUR-BACKEND-HOST"
     };
 
-Load it before app.js in index.html:
-
-    <script src="assets/config.js"></script>
-    <script src="assets/app.js" defer></script>
-
-The URL must point to the deployed backend origin. The backend ALLOWED_ORIGINS must include:
+The backend's ALLOWED_ORIGINS must include the website origin:
 
     https://lzdlabs.github.io
 
